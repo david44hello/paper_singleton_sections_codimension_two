@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "CodimTwo.Registry.theorem_1_2",
+    "CodimTwo.Registry.theorem_1_3",
+    "CodimTwo.Registry.prop_2_1_matching",
+    "CodimTwo.Registry.prop_3_1_rectangle",
+    "CodimTwo.Registry.flag_reduction_lemma",
+    "CodimTwo.Registry.lemma_kakang_annulus",
+    "CodimTwo.Registry.prop_kakang_matching"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

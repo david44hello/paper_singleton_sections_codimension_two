@@ -1,0 +1,13 @@
+paper_ref	status	lean_declaration	module	comparator	notes
+Theorem 1.2 (thm:main, k=3, 3.367)	OMITTED		CodimTwo.Paper.Statements	no	Not formalized in this partial release.
+Theorem 1.2 (thm:main, k>=4, 3.49)	OMITTED		CodimTwo.Paper.Statements	no	Not formalized in this partial release.
+Theorem 1.3 (thm:uniform)	PROVED	CodimTwo.Registry.theorem_1_2	RegistrySolution	yes	Unconditional; delegates to CodimTwo.Paper.theorem_1_2.
+Theorem 1.4 (kak:density)	PROVED	CodimTwo.Registry.theorem_1_3	RegistrySolution	yes	Conditional on explicit hypothesis KakeyaMaximal3D (compact support, ball exponent 3.498, a.e. plane, positive-density fibers); delegates to CodimTwo.Paper.theorem_1_3.
+Theorem 1.5 (lead:main)	OMITTED		CodimTwo.Paper.Statements	no	Not formalized in this partial release.
+Theorem 1.6 (second:main)	OMITTED		CodimTwo.Paper.Statements	no	Not formalized in this partial release.
+Theorem 27.1 (scale:three)	OMITTED		CodimTwo.Paper.Statements	no	Not formalized in this partial release.
+Proposition 31.1 (refine:matching)	PROVED	CodimTwo.Registry.prop_2_1_matching	RegistrySolution	yes	Conditional on explicit hypothesis GWZShadingEstimate; delegates to SingletonRect.prop_2_1_matching.
+Proposition 32.1 (refine:rectangle)	PROVED	CodimTwo.Registry.prop_3_1_rectangle	RegistrySolution	yes	Unconditional; delegates to SingletonRect.prop_3_1_rectangle.
+Lemma 7.1 (flag)	PROVED	CodimTwo.Registry.flag_reduction_lemma	RegistrySolution	yes	Unconditional; delegates to SingletonRect.flag_reduction_lemma.
+Lemma 24.1 (kakang:annulus, fixed symbol psiDyadic)	PROVED	CodimTwo.Registry.lemma_kakang_annulus	RegistrySolution	yes	Fixed-symbol (psiDyadic) case; conditional on explicit hypothesis KakeyaMaximal3D; delegates to CodimTwo.Kakeya.lemma_kakang_annulus.
+Proposition 24.2 (kakang:matching)	PROVED	CodimTwo.Registry.prop_kakang_matching	RegistrySolution	yes	Conditional on explicit hypothesis KakeyaMaximal3D; delegates to CodimTwo.Part5Four.prop_kakang_matching.

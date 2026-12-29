@@ -1,0 +1,8 @@
+# Third-party code
+<!-- version 1.00 - Name the three sources, their licenses and the changed lines. -->
+
+- **PaperLib.** The 14 files in `third_party/PaperLib/` come from [Google DeepMind Formal Papers](https://github.com/google-deepmind/formal-papers/tree/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib) at commit `a83cc06f548cf3e81555fba2de928e8d66fbe8e5`, under [the Apache License 2.0](third_party/LICENSE-PaperLib). They are unchanged. The proof uses Frostman's lemma, packing measures and packing dimension, and the characterization of packing dimension by countable covers.
+- **TauCeti.** The 12 files in `third_party/TauCeti/` come from [TauCeti](https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8) at commit `8da081f38942c3b2b4930ac863f772106d6ef9d8`, under [the Apache License 2.0](third_party/LICENSE-TauCeti). They are unchanged. The PaperLib files import them.
+- **Descriptive set theory.** The three files in `KPlaneVisibility/External/` come from [Lean Pool](https://github.com/LeanPool/lean-pool/tree/ede55b0455a05c132cc423ba48e64d36c0958b00/LeanPool/BicausalOT/BicausalOT/DescriptiveSetTheory) at commit `ede55b0455a05c132cc423ba48e64d36c0958b00`. Their author is KT. Wu, under [the Apache License 2.0](third_party/LICENSE-LeanPool). Two of them (`Tree.lean`, `AnalyticSigmaAlgebra.lean`) have a changed import line, and a note there says so. The proof uses the Jankov–von Neumann uniformization theorem.
+
+Lake fetches [Mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) on its own terms. The manifest records the revisions of all dependencies.
