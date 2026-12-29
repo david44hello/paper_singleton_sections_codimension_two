@@ -45,11 +45,12 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-For a compact set $K\subset\mathbb{R}^n$ and a $k$-dimensional linear subspace $V$, let $S_V(K)$ be the set of points $x\in K$ for which the affine plane $x+V$ meets $K$ only at $x$. Yuming He, in private correspondence, conjectured that, for $2\le k<n$, the Hausdorff dimension of $S_V(K)$ is at most $n-k+1$ for almost every $V$. We study codimension two, $n=k+2$, where the conjectured bound is $3$ and the general bound $n-k/2=2+k/2$ grows with $k$. For every compact set $K\subset\mathbb{R}^{k+2}$ and almost every $V$, we prove that the dimension of $S_V(K)$ is at most $3.3795$ if $k=3$ and at most $3.4995$ for every $k\ge4$. In every fixed codimension $m\ge2$ we also obtain a bound strictly below $2m$ that does not depend on $k$. The bound $3.4995$ uses the Kakeya maximal estimate in three dimensions, which was proved in a 2026 preprint by OpenAI; without it, our argument gives $7/2$. With the same estimate we prove that, if a compactly supported measure on $\mathbb{R}^6$ gives mass at most $Cr^{3.498}$ to every ball of radius $r\le1$, then almost every orthogonal projection of it to a plane has a H\"older continuous density. In general, the conjectured bound $3$ remains open.\footnotemark[2]
+For a compact set $K\subset\mathbb{R}^n$ and a $k$-dimensional linear subspace $V$, let $S_V(K)$ be the set of points $x\in K$ for which the affine plane $x+V$ meets $K$ only at $x$. Yuming He, in private correspondence, conjectured that, for $2\le k<n$, the Hausdorff dimension of $S_V(K)$ is at most $n-k+1$ for almost every $V$. We study codimension two, $n=k+2$, where the conjectured bound is $3$ and the general bound $n-k/2=2+k/2$ grows with $k$. For every compact set $K\subset\mathbb{R}^{k+2}$ and almost every $V$, we prove that the dimension of $S_V(K)$ is at most $3.3708$ if $k=3$ and at most $3.4995$ for every $k\ge4$. In every fixed codimension $m\ge2$ we also obtain a bound strictly below $2m$ that does not depend on $k$. The bound $3.4995$ uses the Kakeya maximal estimate in three dimensions, which was proved in a 2026 preprint by OpenAI; without it, our argument gives $7/2$. With the same estimate we prove that, if a compactly supported measure on $\mathbb{R}^6$ gives mass at most $Cr^{3.498}$ to every ball of radius $r\le1$, then almost every orthogonal projection of it to a plane has a H\"older continuous density. In general, the conjectured bound $3$ remains open.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/NLRQN.WPRTP}{mathpreprints.org/NLRQN.WPRTP} and \href{https://github.com/david44hello/paper_singleton_sections_codimension_two/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
-\item \textbf{2026-12-28, 22:30 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25731254}{doi:10.5281/zenodo.25731254} (latest \href{https://doi.org/10.5281/zenodo.25731253}{25731253}) \textperiodcentered{} \href{https://github.com/david44hello/paper_singleton_sections_codimension_two/tree/v1}{GitHub v1}
+\item \textbf{2026-12-28, 22:34 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25731254}{doi:10.5281/zenodo.25731254} (latest \href{https://doi.org/10.5281/zenodo.25731253}{25731253}) \textperiodcentered{} \href{https://github.com/david44hello/paper_singleton_sections_codimension_two/tree/v1}{GitHub v1}
+\item \textbf{2026-12-29, 01:20 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25734541}{doi:10.5281/zenodo.25734541} \textperiodcentered{} \href{https://github.com/david44hello/paper_singleton_sections_codimension_two/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_singleton_sections_codimension_two/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -91,15 +92,15 @@ This paper concerns arbitrary compact sets, mostly in codimension two, the first
   \draw[dashed,line width=0.8pt] (2,3)--(10.4,3);
   \draw[gray,line width=0.6pt] (2,3)--(10,7);
   \foreach \px/\py in {2/3,3/3.5,4/4,5/4.5,6/5,7/5.5,8/6,9/6.5,10/7} \draw[gray!70!black,fill=white,line width=0.8pt] (\px,\py) circle (2.1pt);
-  \draw[blue!65!black,line width=0.6pt] (3,3.3795)--(4,3.4995)--(10.4,3.4995);
-  \foreach \px/\py in {3/3.3795,4/3.4995,5/3.4995,6/3.4995,7/3.4995,8/3.4995,9/3.4995,10/3.4995} \fill[blue!65!black] (\px,\py) circle (2.1pt);
+  \draw[blue!65!black,line width=0.6pt] (3,3.3708)--(4,3.4995)--(10.4,3.4995);
+  \foreach \px/\py in {3/3.3708,4/3.4995,5/3.4995,6/3.4995,7/3.4995,8/3.4995,9/3.4995,10/3.4995} \fill[blue!65!black] (\px,\py) circle (2.1pt);
   \node[font=\footnotesize,gray!50!black,anchor=east] at (7.75,6.1) {general bound $2+k/2$};
   \node[font=\footnotesize,blue!65!black,anchor=south] at (8.5,3.56) {this paper: $3.4995$ for every $k\ge4$};
   \node[font=\footnotesize,anchor=north] at (8.5,2.97) {conjecture: $3$};
   \node[font=\footnotesize,anchor=north] at (6.2,1.95) {dimension $k$ of the planes};
   \node[font=\footnotesize,rotate=90,anchor=south] at (1.0,4.9) {upper bound for $\HH S_V(K)$};
 \end{tikzpicture}
-\caption{Upper bounds for $\HH S_V(K)$ in codimension two, for every compact set $K\subset\R^{k+2}$ and almost every $V\in G(k+2,k)$. At $k=3$ the bound of this paper is $3.3795$. The small improvements of the general bound in~\cite{GoelPacking} are not drawn. For $k=2$ the general bound is the conjectured one.}\label{fig:front}
+\caption{Upper bounds for $\HH S_V(K)$ in codimension two, for every compact set $K\subset\R^{k+2}$ and almost every $V\in G(k+2,k)$. At $k=3$ the bound of this paper is $3.3708$. The small improvements of the general bound in~\cite{GoelPacking} are not drawn. For $k=2$ the general bound is the conjectured one.}\label{fig:front}
 \end{figure}
 
 \begin{table}[t]
@@ -110,7 +111,7 @@ This paper concerns arbitrary compact sets, mostly in codimension two, the first
 \toprule
 Case & Yuming He & Earlier paper~\cite{GoelPacking} & This paper & Conjecture \\
 \midrule
-$m=2$, $k=3$ & $3.5$ & $3.492$ & $3.3795$ & $3$ \\
+$m=2$, $k=3$ & $3.5$ & $3.492$ & $3.3708$ & $3$ \\
 $m=2$, $k=4$ & $4$ & $4-\varepsilon_{6,4}$ & $3.4995$ & $3$ \\
 $m=2$, every $k\ge4$ & $2+k/2$ & $2+k/2-\varepsilon_{k+2,k}$ & $3.4995$ & $3$ \\
 $m\ge2$, every $k>2m$ & $m+k/2$ & $m+k/2-\varepsilon_{n,k}$ & $2m-\varepsilon_m$ & $m+1$ \\
@@ -125,7 +126,7 @@ For each integer $k\ge3$ and every compact set $K\subset\R^{k+2}$,
 \[
  \HH S_V(K)\le
  \begin{cases}
- 3.3795 & \text{if }k=3,\\
+ 3.3708 & \text{if }k=3,\\
  3.4995 & \text{if }k\ge4,
  \end{cases}
 \]
@@ -170,12 +171,12 @@ For each integer $k\ge3$ and every compact set $K\subset\R^{k+2}$,
 for almost every $V\in G(k+2,k)$.
 \end{theorem}
 
-Here $(16-\sqrt{34})/3<3.3897$. The second round reuses the estimates of the first and changes a few steps in them. The parts of the paper are as follows.
+Here $(16-\sqrt{34})/3<3.3897$. The second round reuses the estimates of the first. For $k=3$ it replaces the opening argument by a sharper comparison of two masses, and the last counts by a count of pairs of points with a common neighbor, at two different resolutions in the space of planes. For $k\ge4$ it uses the Kakeya maximal estimate. The parts of the paper are as follows.
 \begin{enumerate}[leftmargin=2em]
 \item Part~\ref{part:three} (Sections~\ref{low:section}--\ref{box:proof}) proves Theorem~\ref{lead:main} for three-planes in five dimensions.
 \item Part~\ref{part:flag} (Section~\ref{flag:section}) contains the reduction to planes of smaller dimension and proves Theorem~\ref{thm:uniform}.
 \item Part~\ref{part:four} (Sections~\ref{prelim:matching}--\ref{lead:close}) proves the bound $7/2$ for four-planes in six dimensions, and hence Theorem~\ref{lead:main} for every $k\ge4$.
-\item Part~\ref{part:threeagain} (Sections~\ref{three:opening}--\ref{three:end}) returns to three-planes and proves the bound $3.3795$. This part does not use the Kakeya maximal estimate.
+\item Part~\ref{part:threeagain} (Sections~\ref{three:opening}--\ref{common:neighbors}) returns to three-planes and proves the bound $3.3708$. This part does not use the Kakeya maximal estimate.
 \item Part~\ref{part:kakeya} (Sections~\ref{kakang:section}--\ref{kakproofs:section}) uses the Kakeya maximal estimate. It proves the bound $3.4995$ for every $k\ge4$, and Theorem~\ref{kak:density}.
 \end{enumerate}
 
@@ -6142,7 +6143,7 @@ The conjectured bound three remains open.
 
 \part{A sharper bound for three-planes}\label{part:threeagain}
 
-This part proves the bound $3.3795$ of Theorem~\ref{thm:main} for $k=3$ (Theorem~\ref{three:result}). It improves the bound of Theorem~\ref{strict:thm} and reuses the estimates of Part~\ref{part:three}. It also uses tools from Part~\ref{part:four}, namely those of Section~\ref{prelim:matching} and of Sections~\ref{sub:12-1} and~\ref{sub:14-1}. We replace the opening argument of Part~\ref{part:three} by a comparison using centered scalar masses. This allows a lower dimension exponent. In Section~\ref{three:packet} we assign a short list of matrix boxes to each spatial cell and compare their normal directions inside a product cell. Section~\ref{three:end} combines the resulting restriction with the two incidence estimates of Section~\ref{sec:strict}. Only the first of the two box estimates in \eqref{row:packet} is needed, so the recursive argument inside rescaled boxes of Section~\ref{box:proof} is not used.
+This part proves the bound $3.3708$ of Theorem~\ref{thm:main} for $k=3$ (Theorem~\ref{common:result}). It improves the bound of Theorem~\ref{strict:thm} and reuses the estimates of Part~\ref{part:three}. It also uses tools from Part~\ref{part:four}, namely those of Section~\ref{prelim:matching} and of Sections~\ref{sub:12-1} and~\ref{sub:14-1}. We replace the opening argument of Part~\ref{part:three} by a comparison using centered scalar masses. This allows a lower dimension exponent. Section~\ref{three:opening} proves the comparison for $27/8\le s<7/2$, and Section~\ref{common:onescale} gives the changes that carry it down to $s=3.3708$. Section~\ref{three:packet} proves a packet estimate for a short list of matrix boxes at each spatial cell, with one box for each matrix, by comparing their normal directions inside a product cell. Section~\ref{common:lists} constructs lists with several boxes for each matrix, and Section~\ref{common:packets} extends the packet estimate to them. Section~\ref{common:neighbors} completes the proof by counting how often two points have a common neighbor. The selection of neighbors in Sections~\ref{sub:5-3} and~\ref{sub:5-4} is adapted here, but the cubic estimates for row incidences there and the recursive argument inside rescaled boxes of Section~\ref{box:proof} are not used.
 
 \section{The two masses at a sample}\label{three:opening}
 For a real $2$ by $3$ matrix $A$ write $P_A(y,z)=z-Ay$ in
@@ -6450,7 +6451,9 @@ Section~\ref{hi:section}, with uniform individual ball exponent
 $13/4\le s<7/2$ and spatial average $\mu=\int\sigma_M\dd M$
 of uniform ball exponent greater than four. Write
 $\nu_M=(P_M)_\#\sigma_M$.
-The point of the next estimate is to keep much of an individual
+Proposition~\ref{three:list} itself is not applied below.
+Section~\ref{common:packets} adapts its proof to several labels at one matrix.
+The point of the estimate is to keep much of an individual
 packet on one specified matrix box. Two points in the packet
 can have different boxes. If the narrow rows make a large angle,
 their simultaneous constraints give a saving in two matrix columns.
@@ -6650,328 +6653,1091 @@ Since $K_0\le s+E-3(v+w)+L+2c$, comparison gives
 The last term is nonpositive, proving \eqref{three:bound}.
 \end{proof}
 
-\subsection{Preparing the lists for the first count}\label{three:trials}
+\section{The three-plane bound and the plan of its proof}\label{common:plan}
 
-We explain how to use Proposition~\ref{three:list} together with
-both counts of Sections~\ref{sub:5-3}--\ref{sub:5-4}. At a spatial
-cube $X$ let $P$ be the full conditional matrix probability,
-with density $\sigma_M(X)/\mu(X)$. As at the start of the
-first count, take the set $G_X$ of matrices with a large
-conditional fraction of successful points and directions.
-The cells under consideration have large total mass, and
-$P(G_X)$ is large in each. Impose the original matrix cube
-comparisons above for all dyadic widths before this selection.
-
-Use the finite assignments of Section~\ref{sub:12-1}
-\emph{before} drawing the neighbors of the first count.
-For each triple of width powers and list cost on a fixed
-fine mesh, visit its boxes in fixed order in each $X$.
-Assign the entire still unassigned part of $G_X$ in a box
-when this part has $P$-mass at least $r^{L'}$, with $L'$
-the trial cost. Otherwise skip that box. Restart from $G_X$
-for every trial. Each list has size at most $r^{-L'}$.
-The mesh can cover $[0,1]$ for the powers and $[0,5]$ for
-the costs here, with dyadic rounding of lengths.
-
-Select one common pattern of assigned or unassigned decisions
-for the trials, retaining large mass. Indeed there are boundedly
-many patterns at fixed mesh. By averaging, on a large set of
-cells the restricted $G_X$ still has large $P$-mass. Use
-this restriction for both neighbor counts. At every remaining
-matrix the good directions and successful point lifts have
-their former lower bounds. The image bounds in \eqref{row:local}
-use the original $P$. At fixed direction the same list of good
-squares therefore suffices for the matching lower bound by
-discarding squares of small restricted mass. The local upper
-bounds persist by domination. The second count likewise uses
-the restricted law for the centers and the same full image
-bounds. The common projected test stays fixed.
-
-In the notation of \eqref{row:bin}--\eqref{row:cubes}, put
-$A=n-e$, $Z=z-e$ and $\beta=q-n$. The first count supplies
-neighbors of restricted mass $\gtrsim_*r^{n+w-e}$ in
-$O_*(r^{-z+e+w})$ boxes of row powers $q-e,w$.
-Thus at least one box has restricted mass $\gtrsim_*r^{A+Z}$.
-It follows that we have an assignment with limiting data
+\begin{theorem}\label{common:result}
+For every compact $K\subset\R^5$,
 \[
-                      v=\beta+A,\qquad w,\qquad L=A+Z .
-\]
-In fact round both powers down with one extra mesh step,
-flooring at zero, and round the cost up with one extra step.
-The witnessing box fits in boundedly many trial boxes.
-On differences within the box, rounding the normal adds
-at most a constant times the new angular spacing times the
-old broad width to the narrow error. One trial box thus
-contains more restricted mass than the trial threshold for
-sufficiently small losses. This is impossible for the
-unassigned decision, since remaining mass in each box only
-decreases during the trial. The entire pattern is therefore
-assigned. Keep the actual successful point lifts there, giving
-a large population with the required full mass observations.
-The labels used for the cubic sums can still range over their
-original grids. Take scales sufficiently small at each fixed
-mesh with losses smaller than the rounding slack, then let
-the mesh tend to zero and pass to convergent powers.
-
-\section{The three-plane bound}\label{three:end}
-
-\begin{theorem}\label{three:result}
-For every compact $K\subset\R^5$, for almost every $V\in G(5,3)$,
-\[
- \HH\{x\in K:(x+V)\cap K=\{x\}\}\le 3.3795 .
+               \HH S_V(K)\le 3.3708
+           \qquad\text{for almost every }V\in G(5,3).
 \]
 \end{theorem}
 
-We use the two counts of row incidences in Section~\ref{sec:strict}.
-The first comparison below bounds the width of the broad row
-in \emph{both} counts. This permits a larger weight on the estimate
-inside a rescaled box. A third inequality from
-Section~\ref{three:packet} then allows us to cancel the two
-angular parameters. We use only the first bound of \eqref{row:packet},
-so the argument does not require Section~\ref{box:proof}.
-
-\subsection{Choice of the observation}
-
-Suppose the theorem fails and put $s=3.3795$.
-By the selection in \cite[Section~3]{GoelPacking}, in a bounded chart
-of $2\times3$ matrices there is a nonzero family
-$\dd M\,\dd\sigma_M(x)$ with uniformly bounded masses and uniform
-individual ball exponent $s$ on the singleton points. Take a positive
-compact joint restriction in the singleton relation. By
-Proposition~\ref{three:matching} and cell counting, the spatial
-average and the individual planar output have lower local exponents
-at least $2s-2$ and $2s-5$ almost surely. Indeed the upper local
-exponents in the other factor are at most two and five, respectively.
-Take a further positive compact restriction with uniform ball
-exponents $d'=4.758$ and $\gamma=1.758$ in these two measures.
-Use a common starting scale for the cell bounds and take witnesses
-in each occupied cell. Recompute all measures on this restriction.
-The matching conclusion applies again.
-
-We detail how to use Sections~\ref{hi:section}--\ref{sec:strict}
-with the new exponents. The required input from the lower bound argument of Section~\ref{low:section} is now supplied by
-Proposition~\ref{three:matching}. In particular the uniform
-individual output bound just obtained suffices throughout.
-
-At a sample take a uniform horizontal direction $i$ and condition on
-$i,Mi$. Write $D_r,C_r,E_r,B_r$ for the powers at side $r$ of the
-spatial average mass, the conditional spatial mass, its projected
-mass off the line spanned by $(i,Mi)$, and the individual planar
-output mass, respectively. The line estimate of
-\cite[Theorem~7.1]{GoelPacking} gives lower projected exponent at least
-$(4s-2)/3$ by the restriction argument in Section~\ref{elim:section}.
-The sum with $2s-2$ exceeds eight. Thus Lemma~\ref{elim:joint} applies.
-
-Write $J=\liminf(D_r+E_r)$ and use $D,C,E_0,B_0$ for simultaneous
-limiting powers. At a sequence attaining $J$ we have
-$2C\le D+E_0$ and therefore $C\le4.5$. In particular
-$2s-C-B_0>0$, so Theorem~\ref{hi:measured} gives \eqref{hi:count}.
-As at the start of Section~\ref{sub:5-1},
+Write $x=(y,z)\in\R^3\times\R^2$ and $P_Ax=z-Ay$ for a real
+$2\times3$ matrix $A$. A plane in our chart is $\ker P_A$.
+We use Lebesgue measure on the space of $2\times3$ matrices and
+denote it by $\dd A$.
+Suppose Theorem~\ref{common:result} fails. Set
 \[
- \Delta=12-3.5s=.17175,\qquad \rho=3.5-s=.1205,\qquad
- 9-J\le 2\Delta/(s-2)<.250 .
+                       s=3.3708,\qquad \rho=3.5-s=.1292 .
 \]
-At every simultaneous limit at the same sample the line comparison
-now gives $C\le D+E_0-J/2\le4.625$, leaving strict gaps both
-in $2s-C-B_0$ and in $D-C$.
+By \cite[Section~3]{GoelPacking} there is a nonzero joint measure
+$\dd A\,\dd\sigma_A(x)$ in a bounded chart, with uniformly
+bounded individual masses and a uniform ball bound of exponent
+$s$, meaning $\sigma_A(B(x,t))\le C t^s$ for $0<t\le1$.
+We take a positive compact joint restriction in the singleton
+relation $x\in S_{\ker P_A}(K)$. Denote the spatial average by
+$\mu=\int\sigma_A\dd A$
+and the projected individual measure by $\nu_A=(P_A)_\#\sigma_A$.
+From here to the end of this part $\rho$ is the number above, and
+$\mu$ is the spatial average that Section~\ref{three:opening} calls $\rho$.
 
-Take the sequence maximizing in upper limit
+We first localize the increase in density of a single column
+$Aa$, with $a$ uniform on the unit sphere of $\R^3$. This gives a bound on
+the mass of matrices near a given matrix with nearly the same
+column. We use it twice, first for neighbors of a center and
+then for centers with two fixed neighbors. We also keep several
+row boxes at each matrix. In the last comparison, two spatial
+points in a single row box are tested for a common neighbor
+after drawing new matrices. Sharing a neighbor forces agreement
+of the new projections on the displacement of the two points.
+The accuracy needed for this test allows us to use the coarser
+of two matrix widths even for pairs selected at the finer width.
+
+\section{One scale for the line comparison}\label{common:onescale}
+
+\subsection{Starting estimates in five dimensions}
+
+We need Proposition~\ref{three:matching} at our smaller $s$, which
+is below $27/8$.
+We give the changes in its proof. In Lemma~\ref{three:annulus} put
+$S=s$ and $h=.3708$. The output ball bound with this $h$
+is automatic by covering the inverse image of a disk.
+In the four-volume argument take $S'=3.3705$.
+The planar exponent becomes $1.3705$, so the integrated
+smoothed cube at width $a$ is $O(a^{-.259})$ and the scalar
+triple mass is $O(a^{1.741})$. The same diameter decomposition
+gives the inverse $.740$ moment of planar area. The weighted
+radial cap sum converges since $S'-1-.740>0$. The random
+four-plane projection and signed chart argument thus give
+the inverse $.740$ moment of four-volume, bounded linearly
+in the source mass.
+
+For a slab of width $l$ and height $L$ in the proof of
+Section~\ref{sub:8-1}, where the width is called $h$, choose different distances to the
+successive affine spans. At a span of dimension $j$, $0\le j\le3$,
+take distance at least $c(Ll)^{1/(s-j)}$. A neighborhood of
+radius $b$ of the span in the bounded region has mass
+$O(b^{s-j})$ by a cover, so each draw retains mass at least
+$Ll/2$ for small fixed $c$. The product of the distances
+bounds the volume from below. Combining with the inverse
+moment and the direction cost from Section~\ref{three:opening}
+gives centered cost
 \[
- G_*=\limsup_{r\downarrow0}
-             [(5-D_r)+(4-E_r)+3(2-B_r)] .
+ O(mL^{-4}(Ll)^{-\sigma}),\qquad
+ \sigma=.260\sum_{j=0}^3\frac1{s-j}<1.08
 \]
-We have $G_*\le .250+3\cdot.242=.976<1$.
-Use the proof of \eqref{row:j} with weight three. More explicitly, at
-$t=r^{1+x}$ with $r^{100}\le t\le r$, write the output mass
-as its value at $r$ times $r^y$. The two descendant counts and
-the maximum give $3(2x-y)\le xG_*+o(1)$ uniformly.
-The output descendant count in turn bounds the product of the
-spatial average and projected line masses divided by $t^8$
-by the value at $r$ times $(t/r)^{1-G_*}$ up to losses.
-The line pairing for these records therefore gives \eqref{row:j}.
-The tail from \eqref{row:linepair} is sufficient since $4.758+s-8>.13$.
-For the common projected test in both row counts use the child
-power $1.67$ since $2-.976/3>1.67$. Restore its sampled mass
-as in the proof there before choosing further directions.
+for source mass $m$. Split at $l=L^{-1.18}$ and use the low
+pass at $L^{1.18}$ for smaller widths. Both
+$4-.18\sigma$ and $1+1.18(s-1)$ exceed $3.797$, so the
+centered power is $P=3.797$. For the angular union split at
+$L^{-1.179}$. The persistence and first crossing estimates
+give powers $P-1.179$ and $1+1.179(s-2)$, both above $p_0=2.615$.
 
+In the list argument of Section~\ref{three:opening} put
+$a=.62955$, $\delta_j=\min(.4115,.00005j)$ for $j\ge0$,
+stopping at the cap. The scalar denominator
+$Q=P-1+p_0(s-2)>6.38$ gives
+$s/Q<.529$, $s-2+(s-1)/Q+h<2.14$ and
+$(Q-1.1(s-2))/2>1.1$. The trace condition $s-2>6/5$ holds.
+The doubled removal gain is at least
+\[
+          .11205-.2706\cdot.4115-2.14\cdot.00005>.0005 .
+\]
+The two doubled survivor gains, before taking square roots, are $.00035$ and
+$-.2584+.6292\cdot.4115=.0005158$.
+Hence the same absolute annular estimate with power $.0001$
+holds. The recorded pairing and iteration from $s+2$ to $2s$
+in the proof of that proposition apply unchanged.
+
+Consequently the lower exponent of the product of the sampled
+spatial and output masses at a common dyadic scale is at least
+$2s$ almost surely. By cell counting the separate lower exponents
+are at least $2s-2$ and $2s-5$. Take a further positive compact
+joint restriction with uniform spatial ball exponent $4.741$,
+by imposing an eventual dyadic bound with a common starting scale
+and taking witnesses in occupied cells. Form all measures anew.
+
+\subsection{The first width}
+
+We use the line comparison of Lemma~\ref{elim:joint}.
+Draw $a$ uniformly from the unit sphere of the horizontal space
+$\R^3$, independently, and condition on $a,Aa$, integrating over the remaining two columns.
+The conditional spatial measure is supported on singleton points
+for the line spanned by $(a,Aa)$, by compactness and the original
+singleton condition. Its projection off that line has lower
+exponent at least $s$ almost surely by the pair estimate
+\eqref{row:linepair}, Markov's inequality and dyadic summability.
+The proof of that estimate uses only the bounded region and
+the individual mass and ball bounds. In particular $4.741+s>8$.
+
+At side $r$ let $D,C,E_0,B_0$ denote simultaneous limiting
+powers of the sampled masses for the spatial average, the
+conditional spatial measure, its line projection and the
+individual planar output. We use a sequence attaining the
+lower limit of the sum of the first and third exponents.
+By the line comparison and cell counting,
+\[
+  2C\le D+E_0,\quad E_0\le4,\quad 4.741\le D\le5,\quad
+  B_0\le2,\quad C\le4.5 .
+\]
 Put
 \[
- d=5-D,\quad f=4-E_0,\quad b=2-B_0,\quad
- j=(D+4)/2-C,\qquad \beta=D-C=(1-d)/2+j .
+ \begin{gathered}
+ d=5-D,\quad b=2-B_0,\quad j=(D+4)/2-C\ge0,\\
+ E=D+B_0-2s,\qquad \beta=D-C=(1-d)/2+j .
+ \end{gathered}
 \]
-Thus $j\ge f/2\ge0$. The exponents $d,b$ are nonnegative by
-cell counting. Use $q$ for the first width power of Section~\ref{hi:section},
-$n=q-\beta$, and $W$ for the two-image exponent
-in \eqref{hi:bin}. The selection, common path and middle disk test of
-Section~\ref{sub:5-2} give $n\ge-W$ by \eqref{row:sign}, and by \eqref{row:budget}
+Thus $\beta\ge.3705$ and $2s-C-B_0>0$. This single observation
+suffices for the rest of the proof.
+
+We specify the conventions of Section~\ref{hi:section}.
+A quantity of power $a$ is $r^{a+o(1)}$ in the limiting data.
+The symbol $\lesssim_*$ allows arbitrarily small power losses,
+and a large population has mass at least $r^{o(1)}$ along the
+selection. At each fixed tolerance polynomially small exceptions
+may be discarded. All cells are half-open and dyadic.
+Write $Q$ for the spatial $r$-cell and let
+$\omega_Q$ have density $\sigma_A(Q)$ in matrix space.
+Let $M_1(l)$ be the average density on the ball of radius $l$
+at the sampled image $Aa$ for the image of $\omega_Q$
+under this column map. Let $M_3(l)$ denote the corresponding
+average in matrix space. At $l=0$ use the densities themselves.
+In particular $M_1(0)$ has power $C$.
+
+Pass along a subsequence to the first width $h$ of power $q$
+as in the proof of \eqref{hi:transition}. More explicitly the
+limiting profile of powers of $M_1(r^t)$ is nonincreasing
+and $2$-Lipschitz by the sampled ratios on nested grids.
+It starts at $D$ and equals $C$ for $t>(C-s)/2$ by
+\eqref{hi:increment} with three columns and $M_3(0)\lesssim r^s$.
+Take the first attainment of $C$ and round the width dyadically.
+Then
 \[
- .68975d+1.5b+1.8795W\le .17175,\qquad
-                    2n\le .1205+.5d-3j .
+ \beta/2\le q\le (C-s)/2,\qquad n=q-\beta,\qquad
+ M_3(h)\asymp_*r^{U_q},\qquad U_q=C-2q-u,\quad u\ge0 .
 \]
-In particular $\beta-W\ge.5-.17175/1.3795>.375$,
-$q\le(C-s)/2\le.56025$ and
-$2n+3W\le.1205+3\cdot.17175/1.8795<.395$. Moreover
-\[
- (\beta-W)-(2n+3W)\ge .5-\rho-d-4W
-          \ge .3795-4\cdot.17175/1.8795>.013 .
-\]
-In \eqref{row:separation} and the second count we may therefore use a norm cutoff
-power strictly between $2n+3W$ and $\min(.40,\beta-W)$ in place
-of $.35$. Choose it after the above bins, using a finite grid with
-sufficiently small mesh. In either count the narrow power $v$
-satisfies $.375<v<.561$. The broad power is below $.40$ and
-strictly below $v$.
+For the last sign use the increment estimate between $h$ and
+the rounded width of power $q-\epsilon$ where the first-image
+density is smaller by a fixed power. Then let $\epsilon$
+decrease to zero. As $U_q\ge s$ we have $2n+u\le\rho+d/2-3j$.
 
-\subsection{Common labels and the two comparisons}
+\subsection{A local bound for the full matrix}
 
-At the sets $G_X$ of Section~\ref{sub:5-3} apply the
-preparation in Section~\ref{three:trials} before the neighbor
-experiments. Impose the full packet and enlargement tests at all
-candidate dyadic widths first. The two counts in Sections~\ref{sub:5-3}--\ref{sub:5-4}
-use the resulting common pattern and the original
-bounds on image masses. In the first count let $w,e,z$ denote the
-powers from \eqref{row:bin}--\eqref{row:align}, and set
-\[
-             A=n-e,\qquad Z=z-e .
-\]
-We have $A\ge-w$, $Z\ge w$, and the first widths have powers
-$\beta+A,w$. On the common pattern the assignment of
-Section~\ref{three:trials} is available with these same powers
-and list cost $L=A+Z$. If $Z>w$, write $w_2$ for the second
-broad power called $t$ in \eqref{row:secondbin}, and $A_2=n-e'$ for its
-narrow increment. Thus $w_2\ge Z$, $A_2\ge A$ and the second
-widths have powers $\beta+A_2,w_2$.
-
-For a weight $\kappa$ write
-\begin{align*}
- F_\kappa&=3s+(7-s)\beta-2D-B_0+\kappa[s(1+\beta)-D],\\
- p_\kappa&=4-s+\kappa(s-2).
-\end{align*}
-We claim for both $\kappa=(s-3)/(s-2)$ and $\kappa=.57$ that
-\begin{align}
- F_\kappa &\le [s-5-\kappa(s-1)]A-(4+2\kappa)w+(1+\kappa)Z ,
-                                        \label{three:cubicfirst}\\
- F_\kappa &\le [s-1-\kappa(s-3)]A+(4+2\kappa)w-(3+\kappa)w_2
-            \quad (Z>w).                \label{three:cubicsecond}
-\end{align}
-
-For this purpose denote either pair of widths by $H,R$ with
-powers $v,w'$ respectively. If the fraction in \eqref{row:ell} has power
-$\ell$, put $Q_0=s+sv+2w'-D-\ell$. It suffices to prove the
-version of \eqref{row:fourier} with $\xi_0=0$,
-\[
-             3s+(7-s)v+5w'+\kappa Q_0\le 2D+B_0+\Lambda ,
-\]
-where $\Lambda$ is the corresponding cubic lower exponent.
-Indeed \eqref{row:cubes} gives $\Lambda=2A+w+Z$ and $\ell\le A+Z$,
-giving \eqref{three:cubicfirst}. For \eqref{row:cubes2} we have
-$\Lambda=3A_2+3A+4w+2w_2$ and $\ell\le2A_2+A+2w+w_2$.
-Substitution gives
-\[
- F_\kappa\le -p_\kappa A_2+(3+\kappa)A+(4+2\kappa)w-(3+\kappa)w_2 ,
-\]
-hence \eqref{three:cubicsecond}.
-
-\paragraph{Range of the rescaled boxes.}
-We keep the positive comparison \eqref{row:lower} and the two cell counts
-in the proof of \eqref{row:packetlower}. In Section~\ref{sub:5-5}
-allow $0\le\zeta\le.70v$. Thus the rescaled side $U$ has
-power $v'=v-\zeta\ge.30v>.1125$. After the same division by
-$T^s$ in a box of horizontal side $T$, the spatial average and
-individual projected ball constants are bounded up to losses by
-$U^{-40}$ and $U^{-20}$, at exponents $4.758$ and $1.758$.
-Indeed $3(v+w')<40v'$ and $(s-1.758)(1-v')<20v'$.
-The individual spatial bound at $s$ is uniform. To prove
-the first estimate of \eqref{row:packet} we may suppose the normalized
-box mass is at least $r^5$, hence at least $U^{50}$ up to
-losses, since $Q_0\le sv+.8+s-4.758<1.4$.
-The bottom cutoff $U^{600}$ at $U^{100}$ still loses negligible
-relative mass by counting. The tail in the finite comparison
-there has gain $50(s+1.758-4)-10>40$. Thus the same record
-argument and \eqref{row:packetlower} give the upper bound
-$T^s r^{Q_0-(s-2)\zeta}$ up to losses on the mass of the box.
-
-\paragraph{Frequency estimates.}
-Use weight $\kappa$ on this bound and $1-\kappa$ on $T^s$.
-In the band notation after \eqref{row:source}, $t/r=r^x$, the relative
-transverse bandwidth $b'$ satisfies $b'R/H=r^{-y}$, and
-$\zeta=x+y$. On $0\le\zeta\le.70v$ the cover in the narrow
-coordinate costs $r^{-y}$ in the box bound. Thus the gain on
-the squared pairing, beyond the desired $\kappa Q_0$, is at least
-\begin{align*}
- &[(s-2)(1-\kappa)-\kappa]y\\
- &\qquad+[s-4+1.67-\kappa(s-2)]x_+
-             +[6-s+\kappa(s-2)](-x)_+ .
-\end{align*}
-All three coefficients are positive for both weights.
-When $\zeta<0$, cover with the fixed boxes at $r/H$ as in the
-same proof. The loss from $\kappa[(4-s)\zeta+x]$ is at most
-$\kappa(5-s)|x|$, covered by $(6-s)|x|$.
-At $t<r^2$ the ordinary gain is at least
-$2(s-4+1.758)-(s-4+2)>.89$, exceeding $.57\cdot1.4$.
-The multiplier on the low frequency ball still gives $O(r^2)$.
-
-For $\zeta>.70v$, $t\ge r^2$, the ordinary gain is at least
-$1.0495\cdot.70v$. Indeed $s-4+1.67=1.0495$ and $s-2>1.0495$.
-For the smaller weight $\kappa=(s-3)/(s-2)<.276$, we have
-\[
- \kappa Q_0\le\kappa(sv-.5785)
-       \le .276(3.3795-.5785/.561)v<.65v .
-\]
-This proves the two claimed estimates at that weight.
-
-Here $p_\kappa=1$. Put $X=A+2w$. For $Z>w$ combine
-\eqref{three:cubicfirst} and \eqref{three:cubicsecond}
-with weights proportional to $3+\kappa$ and $1+\kappa$,
-using $w_2\ge Z$. This gives $F_\kappa\le-X$.
-For $Z=w$ use just \eqref{three:cubicfirst} and $A\ge-w$.
-Consequently
-\[
- -.033<2.5s-8.5+\kappa(1.5s-5)\le F_\kappa\le-X ,
-\]
-where the coefficient of $d$ vanishes. Thus $0\le w\le X\le.033$.
-If $Z>w$, retain $w_2$ in \eqref{three:cubicsecond}, obtaining
-$F_\kappa\le(2+\kappa)X-(3+\kappa)w_2$. Hence $w_2\le.033$ too.
-
-We may now take $\kappa=.57$ on the very same selections.
-For both broad powers $w'\le.033$ the remaining estimate for
-$\zeta>.70v$ follows from
-\[
-       .57Q_0\le .57(3.3795-1.3125/.561)v<.60v .
-\]
-Only the upper estimate of the frequency sum has changed.
-This completes the proof of \eqref{three:cubicfirst} and
-\eqref{three:cubicsecond}.
-
-\subsection{Eliminating the angular parameters}
-
-Use \eqref{three:bound} for the first assignment with
-$v=\beta+A$, $L=A+Z$ and $E=D+B_0-2s$.
-Here $Z\le.033$ in either case, so $L\le.066$ and
-$(E-3w+L)/(s-2)<.223<v$ by $E\le.241$. We obtain
-\begin{equation}\label{three:third}
- \mathcal B:=4s-13.5+.5d+4j+1.5b
-                  \le -A-5.5w+3Z .
+Let $P=\omega_Q/\mu(Q)$. For the sampled matrix $A$ and
+$h$-square $I$ of $Aa$, we have $P\{B:Ba\in I\}\asymp_* h r^n$.
+The additional estimate we use is
+\begin{equation}\label{common:local}
+ P\{B:Ba\in I,\ |B-A|\le l\}
+             \lesssim_* h r^n l^2 r^{-u}\qquad(h\le l\le1).
 \end{equation}
-If $Z=w$ this contradicts $\mathcal B\ge.018$ since $A\ge-w$.
-Otherwise set $\kappa=.57$, $p=p_\kappa=1.406815$ and
+We prove it by splitting into cubes of the whole matrix
+before drawing $a$. This is the three-column version of the
+localization in \eqref{hi:local}--\eqref{hi:freq}.
+
+Write $\mathcal C$ for the sampled six-dimensional $l$-cube,
+$I^+$ for the ancestor of $I$ with side $b_0$ of power
+$q-\epsilon$, and $m_{\mathcal C,I}$ for the unnormalized
+$\omega_Q$ mass on $\mathcal C$ with image in $I$. Use
+$m_I$ for its full image marginal. Then
+\begin{align*}
+ \frac{m_{\mathcal C,I}}{h^2}
+     &\lesssim_* \frac{m_{\mathcal C,I^+}}{b_0^2}
+                        +l^2 b_0^2 M_3(h),\\
+ \frac{m_{\mathcal C,I^+}}{m_{I^+}}
+     &\lesssim_* \frac{m_{\mathcal C,I}}{m_I}.
+\end{align*}
+The second inequality is the sampled conditional ratio, by
+summing in $\mathcal C$ conditional on $I$.
+For the first, bin the full matrix density averaged on an
+enlarged $h$-ball, before drawing $a$. On one bin with upper
+endpoint $D_*$ restrict to $\mathcal C$ and smooth at $h$
+as in \eqref{hi:freq}. The smoothed density $F$ satisfies
+$\|F\|_2^2\lesssim D_*\|F\|_1$ by the enlarged ball test.
+For $b_0\le l$, that estimate bounds the integrated squared
+difference of the first-image density and its smoothing at $b_0$
+by $O(l^2b_0^2D_*\|F\|_1)$. On $I$ the first density dominates
+a constant times the retained mass on $(\mathcal C,I)$ divided
+by $h^2$. Its smoothing is bounded by the full mass on
+$(\mathcal C,cI^+)$ divided by $b_0^2$ up to constants, for
+fixed enlargement $c$. Restore the retained mass from below
+and compare the enlargement from above, each within a factor
+$r^{-\eta}$ except on mass $O(r^\eta)$.
+A failure of the first inequality with loss $r^{-5\eta}$
+and $D_*$ on the right now costs at least a constant times
+$r^{-3\eta} l^2b_0^2D_*m_{\mathcal C,I}$ in the integrated
+square on $I$ at this direction. Sum in $I,\mathcal C,Q$
+and integrate in $a$. For $l<b_0$, cover the part of
+$\mathcal C$ with image in $I$ by $O((l/h)^4)$ balls of
+radius $O(h)$. Its retained mass is $O(D_* h^2l^4)$,
+which also suffices. We use the dyadic bins and sampled
+enlargement comparisons of Section~\ref{hi:section}.
+They give only logarithmic losses since densities below
+$r^{10}$ have polynomially small sampled mass by cell counting.
+
+The second inequality bounds the ratio of the first term on
+the right to the left by a subpower times
+$(m_{I^+}/b_0^2)/(m_I/h^2)$. Absorb it by the strict gap at
+$q-\epsilon$. Enlarge $\mathcal C$ at fixed $I$ by the
+sampled ratio, divide by $\mu(Q)$ and let $\epsilon$ decrease
+to zero. Since $4q+U_q-D=2q-\beta-u$, we get
+\eqref{common:local}.
+
+\paragraph{Order of selection.}
+All finite tests just used are on the full measures.
+At a fixed tolerance take a sufficiently small fixed
+$\epsilon>0$ and exhaust by positive lower bounds on the
+density gap at $q-\epsilon$. Use sampling losses smaller
+than this gap. Include the cell powers, widths, enlarged
+matrix density comparisons and the positive estimate
+\eqref{hi:packet} at all dyadic candidate widths. Here only the comparisons
+are required simultaneously. The density bin at the first width is
+selected now, and the bin at the second width used below is
+selected later.
+For the positive estimate use the uniform spatial exponent $4.741$,
+so its proof gives polynomial exceptions. The tests occur
+infinitely often on a set of positive mass, by dyadic
+summability and the first attainment argument. Thus along
+a sequence their union has mass at least $r^\eta$ for
+arbitrarily small fixed $\eta>0$. Select common bins for
+the observed powers, including the power $U_q$ of $M_3(h)$, and for
+the first width, paying only logarithmic
+factors. This fixes $u$ before the sets $G_Q$ below are formed.
+The later selection in Section~\ref{common:packets} can refine these
+bins. It chooses the density bin at the second width and the
+maximizing sides at both widths. This is the finite selection in Section~\ref{hi:section},
+using the two strict gaps $\beta>0$ and $2s-C-B_0>0$. At each fixed mesh take the
+losses and $\eta$ small enough for all the later comparisons,
+then let the tolerances decrease along convergent subsequences.
+
+Keep a large set of spatial cells $Q$ and, in each, a set
+$G_Q$ of matrices with large $P$-mass for which a large
+fraction of the point and direction draws succeeds. This
+follows by averaging twice. Each matrix in $G_Q$ thus has
+a large set of good directions satisfying both
+\eqref{common:local} and the image mass comparison preceding it.
+The successful point lifts retain all the full observations.
+Decisions in the next section use $Q$ and the matrix alone.
+In applying those decisions to the joint law we keep the
+successful point lifts and integrate out the directions.
+This gives a restriction dominated by the original law.
+
+\section{Several row boxes at one matrix}\label{common:lists}
+
+We use the sets $G_Q$ and the full conditional matrix probability
+$P$ at each selected spatial $r$-cube $Q$. We will choose a short
+list of boxes at $Q$ and allow a retained matrix to receive
+more than one label. The number of assignments will be the
+same at all retained matrices. We also need a restriction on the
+angles of the boxes. To obtain it we apply \eqref{common:local}
+twice, first to a matching neighbor and then to the possible centers
+of a pair of neighbors.
+
+\subsection{Finite trials}
+
+We extend the finite assignments of Section~\ref{sub:12-1}.
+From here to the end of this part $X,Y,Z$ denote powers of $r$ and not
+the spatial cubes of Section~\ref{three:packet}. The letter $\theta$ is a unit
+normal in the lists, and a power of $r$ where it is compared with
+$v$ and $w$. For dyadic widths $H\le R$ use a
+net of unoriented unit normals $\theta$ in the output plane with
+separation and covering radius comparable to $H/R$. One normal
+suffices for comparable widths, with fixed enlargements. At each
+normal choose signs for the frame $\theta,\theta^\perp$ and take
+grids of cubes in $\R^3$ of sides $H,R$, respectively. A label
+specifies this normal and one cube in each grid. Its box consists
+of the matrices $B$ in the bounded chart with
+$B^{\mathsf T}\theta,B^{\mathsf T}\theta^\perp$ in the two cubes,
+allowing fixed enlargements. At a given matrix there are only
+boundedly many boxes per normal. The grids and lists are finite
+and the label order is fixed measurably.
+
+Use a fixed small mesh for the two width powers and for two
+additional nonnegative powers $m',\ell'$. Use bounded ranges
+containing all parameters below, for example $[0,1]$ for the
+width powers and $[0,6]$ for the other powers. Round the lengths
+dyadically. For each trial start anew on $G_Q$, allowing
+$N'=\lceil r^{-m'}\rceil$ assignments per matrix. Visit each
+label once. If the part of its box with fewer than $N'$
+assignments so far has $P$-mass at least $r^{\ell'}$ in $G_Q$,
+assign that label to every such matrix there. Otherwise skip
+that label. By integrating the number of assignments, the list
+at $Q$ has at most $N'r^{-\ell'}$ accepted labels. This includes
+the trials with just one assignment allowed.
+
+Record for each matrix whether its capacity is full in each
+trial. There are boundedly many binary patterns at fixed mesh.
+Keep one common pattern on a large population and, by averaging,
+a large set of $Q$ for which the restricted $G_Q$ has large
+$P$-mass. Write $\tau$ for $P$ restricted to this set of matrices
+at the current $Q$, without renormalizing. Each remaining matrix
+still has its original large fraction of good directions and
+successful point lifts. Indeed all trial decisions at $Q$ depend
+only on the matrix, and the image estimates use the original
+$P$. The trials precede the neighbor draws that follow.
+
+\subsection{Two matching neighbors}
+
+We adapt the count in Section~\ref{sub:5-3}. At a fixed
+$Q$ draw a center $B$ and a neighbor $D'$ under $\tau$
+independently and a uniform sphere direction $a$ in the horizontal
+three-space. Give weight $1/h$ if $a$ is good at $B$ and $D'a$
+lies in the same $h$-square as $Ba$, and zero otherwise.
+At fixed $a$ there are $O_*(1/(h r^n))$ good squares by their
+full probabilities. Those with $\tau$-image mass less than
+$h r^n$ times a sufficiently small power of $r$ therefore discard
+negligible mass of good centers and directions. Thus the integrated
+weight is $\gtrsim_*r^n$. At fixed $B,a$ the neighbor integral
+is $O_*(r^n)$ by the full square upper bound.
+
+For singular values $\sigma_1\ge\sigma_2$ of $D'-B$, take dyadic
+bins
 \[
-             a=\frac{s-1-\kappa(s-3)-p/2}{4+2\kappa}.
+ \max(h,\sigma_1)\asymp R,\qquad \max(h,\sigma_2)\asymp H,\qquad
+ R=r^{w+o(1)},\qquad H=h r^{-e+o(1)}=r^{v+o(1)} .
 \]
-Use $a$ times \eqref{three:cubicfirst}, $1-a$ times
-\eqref{three:cubicsecond} with $w_2\ge Z$, and $p/2$ times
-\eqref{three:third}. The coefficients of $A$ and $Z$ cancel
-since $s-1-\kappa(s-3)+p=3+\kappa$.
-The coefficient of $w$ on the right is
-$(1-2a)(4+2\kappa)-2.75p<0$ by $.28<a<1$.
-Thus $F_\kappa+p\mathcal B/2\le0$.
-But the left side has positive coefficients of $j$ and $b$,
-coefficient $.5-p/4>0$ of $d$, and constant
+This includes the diagonal. Select bins retaining the lower weight
+up to losses. Here and in the next angular selection we may use
+common bins over a large set of cells by pigeonholing over the
+logarithmic lists with the spatial weights. All displayed powers
+refer to subsequential limits. We have $0\le w\le v=q-e\le q$.
+By \eqref{common:local} at a constant multiple of $R$, the
+weight in this bin is $O_*(r^n R^2 r^{-u})$, hence $2w\le u$.
+At radii comparable to or larger than one the full square bound
+alone suffices.
+
+At fixed matrices the integral in $a$ is $O(h/(RH))$. Indeed
+the first two spherical coordinates in the singular frame are
+bounded by constant multiples of $h/R,h/H$, respectively.
+Use bounded joint density near zero when both bounds are small,
+the first coordinate alone when only its bound is small, and
+the trivial estimate when $R\asymp h$. Comparing to $r^n$ gives
 \[
-           2.5s-8.5+.57(1.5s-5)+.009p
-                     =-.0117775+.009\cdot1.406815>.00088 .
+             X=n-e+w\ge0,\qquad v=\beta+n-e .
 \]
-This contradiction proves Theorem~\ref{three:result}.\hfill$\square$
+
+Take two independent weighted neighbor draws at the same $B$,
+including independent directions, with the same singular bins.
+Cauchy--Schwarz gives integrated weight $\gtrsim_*r^{2n}$.
+Write $D_1,D_2$ for the neighbors and $u_1,u_2$ for leading
+output unit vectors of their differences from $B$, breaking ties
+measurably. Retain this weight up to losses in a dyadic bin
+\[
+ \max\{H/R,|\det(u_1,u_2)|\}\asymp\delta=h r^{-z+o(1)} .
+\]
+Put
+\begin{equation}\label{common:angles}
+ Z=z-e,\qquad Y=Z-w,\qquad L=X+Y=n-e+Z .
+\end{equation}
+Then $w\le Z\le v$, $Y\ge0$, and $Y=0$ when $v=w$.
+
+\subsection{Restoring the possible centers}
+
+We claim
+\begin{equation}\label{common:centers}
+                  2Z\le 2X+u,\qquad Y\le X-w+u/2 .
+\end{equation}
+For $Y=0$ this follows from $2w\le u$. Suppose $Y>0$.
+Then the actual sine is comparable to $\delta$, larger than
+$H/R$ by a power. We use the restoration leading to
+\eqref{row:centers} and give the details with the new
+directional condition.
+
+Adjoin a further independent uniform direction $a$ good at $B$
+and satisfying $|(D_j-B)a|\gtrsim_*R$ for $j=1,2$.
+This preserves the weight up to losses by deleting two thin
+equatorial bands about the perpendiculars to the leading input
+axes. The bands can be chosen with probability smaller than
+the good fraction by a power, with the losses small compared
+to $Y$.
+
+At fixed $D_1,D_2,a$ take all centers in the restricted $G_Q$
+satisfying the two singular bins, the angular bin, goodness at
+$a$ and these two size conditions. This set does not use the
+original matching directions. Split it by the $h$-square $I$
+of $Ba$. We can retain weight $\gtrsim_*r^{2n}$ on groups
+of $\tau$-mass at least $h r^n r^{2X}$ up to losses.
+Indeed there are $O_*(1/(h r^n))$ possible squares, so groups
+below the threshold times a small power cost at most that
+power times $O_*(r^{2X})$ before the matching weights.
+Integration in the original two directions costs at most
+$O_*(r^{2e-2w})$ at fixed matrices, and $2X+2e-2w=2n$.
+
+Fix such a group, let $y_I$ be the square center and consider
+the two lines spanned by $D_j a-y_I$. For every center $B'$
+in the group their directions are within sine $O_*(H/R)$ of
+the corresponding leading output lines of $D_j-B'$, by the
+size conditions and second singular bound. Thus the two fixed
+lines have mutual sine $\gtrsim_*\delta$. In a unit normal to
+the $j$th fixed line the row of $D_j-B'$ has length $O_*(H)$,
+since the angular error multiplies $O(R)$. Subtract at two
+centers and invert these two row constraints. Hence all $B'$
+in the group lie within $O_*(H/\delta)$ of $B$, a radius of
+power $Z$. They also have $B'a\in I$. Applying
+\eqref{common:local} at the original $B,a$, using $Z\le q$,
+bounds the group mass by $O_*(h r^n r^{2Z-u})$. Comparison
+with the restored lower bound proves \eqref{common:centers}.
+
+\subsection{Filling a trial}
+
+We show that at the limiting width powers $v,w$ there is
+an ordinary assignment of one label per matrix from a list
+of size $O_*(r^{-L})$ per $Q$, and also a trial
+with parameters
+\begin{equation}\label{common:capacity}
+ 0\le m\le Y,\qquad \ell=X+m,\qquad N=r^{-m+o(1)} .
+\end{equation}
+In the latter, each retained matrix at $Q$ receives exactly
+$N$ distinct labels from a list of size $O_*(N r^{-\ell})$.
+The assignments in the two trials can differ.
+
+In the angular bin, some center $B$ has two-draw weight
+$\gtrsim_*r^{2n}$. The first draw costs at most $O_*(r^n)$,
+so for some first neighbor an arc of length $O(\delta)$ about
+its output line carries second-draw weight $\gtrsim_* r^n$.
+Integrating out the second direction at cost $O_*(r^{e-w})$
+shows that the neighbors in this arc have $\tau$-mass
+$\gtrsim_*r^X$. As in the argument before \eqref{row:cubes},
+cover them by $O_*(\delta R/H)=O_*(r^{-Y})$ boxes containing $B$.
+In fact round a perpendicular to each leading line to the net
+at spacing $H/R$ and use the grid cells of $B$ there. The
+rounding adds $O(H)$ to the narrow row difference, while
+the broad row difference is $O(R)$.
+
+For this count only, allocate the covered neighbors disjointly
+to their witnessing boxes. Discard boxes allocated less than
+$r^{X+Y}$ times a sufficiently small power. Of the logarithmically
+many remaining mass bins some bin carries mass $\gtrsim_*r^X$.
+Write its number of boxes as $r^{-m_0+o(1)}$. Then
+$0\le m_0\le Y$ and each box has allocated mass
+$\gtrsim_*r^{X+m_0}$. All these boxes contain the same center.
+
+Round the widths slightly wider on the trial mesh. One can
+use the new grid cells of $B$ at the rounded normals with fixed
+enlargements. Indeed in taking differences from $B$ the normal
+error times the old broad width fits the new narrow width.
+At each original normal only boundedly many boxes contain $B$.
+The change of angular spacing merges at most a factor
+$r^{-O(\epsilon)}$ of the old normals, where $\epsilon$ is
+the mesh size. Round the trial cost slightly above $X+m_0$,
+and its capacity exponent slightly below $m_0$ to account for
+this factor, flooring at zero. Thus at least $N'$ distinct
+trial labels containing $B$ have restricted mass above the
+trial threshold. When $N'=1$ a single label suffices.
+
+If the common pattern were not full in this trial, every
+matrix of the restricted set would have a free place throughout
+the sweep. Hence every one of these labels would have been
+accepted and assigned to $B$, a contradiction. This gives
+\eqref{common:capacity}. For the ordinary trial use just one
+witnessing box of mass $\gtrsim_*r^L$ and capacity one.
+When $Y=0$ we may use the ordinary trial for both conclusions.
+The argument uses only existence of the witnessing boxes.
+The actual assignments are made by the measurable finite sweeps.
+
+All rounding slacks can be fixed multiples of the mesh size,
+with preceding losses smaller than these slacks. Take small-scale
+limits at fixed meshes first, then let the meshes decrease and
+pass to converging powers. Keeping the successful lifts of
+matrices in the common pattern gives a large population for
+both assignments with the original observations.
+
+\section{Two packets on the same list}\label{common:packets}
+
+A copy is a matrix and a point together with one of the labels
+assigned to that matrix in the spatial cell containing that point.
+We keep all copies from the trial \eqref{common:capacity},
+giving each weight $1/N$. In any single label the individual
+measure is the restriction to the assigned points, without
+this factor. Thus the weighted marginal on points and matrices
+is the original selected law. Freeze these assignments for
+both of the following counts.
+
+Use two matrix widths, with powers $i=v,q$, and put $b_i=i-v$.
+They may coincide. Let $U_i$ be the observed power of the
+full average density $M_3(r^i)$ at the sampled spatial cell $Q$.
+Use the actual dyadic widths, chosen with the common precision
+mesh as in Section~\ref{common:lists}. For $q$ use the original
+transition side $h$. For $v$ one can take the actual narrow
+side of the trial. Rounding errors in powers tend to zero.
+By the sampled comparisons the upper bound $O_*(r^{U_i})$
+holds for averages on fixed enlargements at all retained points.
+In particular smoothing at this width in a fixed cell and label
+has density at most $O_*(r^{U_i})$ wherever it contributes.
+This uses the enlarged average at one contributing witness.
+
+We have
+\begin{equation}\label{common:density}
+ s\le U_i\le D,\qquad R_i:=D-3(v+w)+L-U_i\ge0 .
+\end{equation}
+Indeed each particular matrix cube contributes at most
+$O_*(r^{6i+U_i})$ to the mass at $Q$.
+There are $O_*(r^{-D})$ spatial cells. At each one count
+all matrix cubes, or use the ordinary list of size
+$O_*(r^{-L})$. Each of its boxes needs
+$O_*(r^{-3(i-v)-3(i-w)})$ such cubes, by the row lengths.
+The lower bound on $U_i$ is the individual ball bound.
+
+\subsection{Size and number of packets}
+
+At each of the two widths take a maximizing dyadic side
+$t_i$ in \eqref{hi:packet}. Retain a common large bin
+for the actual sides and measured powers at both widths.
+These observations, including the comparisons on the full
+measures, are available at every candidate width before
+the assignments. We write
+\[
+ \begin{gathered}
+ t_i=r^{1+c_i+o(1)},\qquad p_i=i-c_i,\qquad
+ K_i=U_i+B_0-s+2c_i,\\
+ \delta_i=(E-3w-c_i+3b_i)/2+L .
+ \end{gathered}
+\]
+At each matrix partition space in the coordinates $(y,P_Ax)$
+into product cells with horizontal side $t_i/r^i$ and output
+side $t_i$, using actual widths. We call these cells packets.
+There are $O_*(r^{-K_i})$ occupied packets.
+Indeed the cited positive estimate has left side
+$\gtrsim_*r^{U_i+B_0-s-2}$, using the upper bound $O(r^s)$
+on the individual mass of $Q$. Its error $r^8$ is negligible
+by \eqref{common:density}. Thus a fixed enlargement of every
+occupied packet has full individual mass $\gtrsim_*r^{K_i}$.
+Sum by bounded overlap. Covering each enlarged packet by
+$O_*(r^{-3i})$ balls of radius $O(t_i)$ also gives
+\begin{equation}\label{common:size}
+ (s-2)c_i\le U_i+B_0-2s+3i\le E-3w+L+3b_i .
+\end{equation}
+In particular $\delta_i\ge0$ since $s>3$. We have $c_i<3$
+from $U_i\le5$, $B_0\le2$, $i\le1$.
+For $i=q$ the first inequality and $U_q=C-2q-u$ give
+$p_q\ge 2s-C-B_0+u+(s-3)c_q>0$.
+
+\subsection{Mass on one label}
+
+Fix $i$ with $p_i>0$. We apply the following calculation
+first to $q$ and then to $v$ once this condition is verified.
+Put
+\[
+ \begin{gathered}
+ M=2s-6.5=.2416,\qquad
+ \mathcal B=4s-13.5+d/2+4j+3b/2 ,\\
+ T_i=-X-1.5w+2Y-\mathcal B+1.5b_i-R_i .
+ \end{gathered}
+\]
+At a sampled matrix write $m(\mathcal P)$ for the weighted
+individual mass on its packet, and $m(\mathcal P,J)$ for the
+\emph{unweighted} individual mass on that packet and its
+assigned label. At typical copies, up to polynomial exceptions
+at every fixed loss, we claim
+\begin{equation}\label{common:exact}
+ m(\mathcal P)\gtrsim_* r^{K_i},\qquad
+ r^{K_i+\delta_i-m}\lesssim_*m(\mathcal P,J)
+       \lesssim_* r^{K_i+\delta_i-m-T_i+M c_i}.
+\end{equation}
+
+\paragraph{Lower bounds.}
+The first follows by summing small masses over the packet count.
+Moreover, in any large further restriction on copies, the
+integral of the sum of squared weighted packet masses is
+$\gtrsim_* r^{K_i}$, by Cauchy--Schwarz on packets and
+then on the bounded matrix region.
+
+For $w\le\theta<v$ the part of this pair integral with sine
+between label normals above $r^{v-\theta}$ is at most
+\[
+ O_*\big(r^{s-D+U_i+3v+w+2\theta-3p_i-2L}\big)
+     =O_*\big(r^{K_i+2(\theta-w-\delta_i)}\big).
+\]
+We detail the changes to Section~\ref{three:packet}.
+There are $O_*(r^{-D})$ first spatial cells and
+$O_*(r^{-3p_i})$ possible horizontal indices for the second.
+The two lists each cost at most $O_*(Nr^{-L})$ since
+$\ell\le L$, and the factors $N$ cancel the weights $1/N$
+on the two copies. Bound the second individual mass by
+$O(r^s)$ and smooth the first weight at matrix width of power
+$i$. Both box conditions persist with fixed enlargements,
+or with losses tending to zero with the mesh, and the
+projected center displacement stays $O_*(r)$ since
+$r^i r^{1-p_i}=r^{1+c_i}$. The smoothed first density
+is $O_*(r^{U_i})$. The displacement column, arbitrary at zero
+horizontal displacement, has area $O_*(r^{v+w})$ by the
+first box. Fixing it leaves boundedly many vertical indices
+up to losses. Count the second list only now. In the two free
+columns the narrow strips intersect in area $O_*(r^{v+\theta})$
+each. This proves the display.
+
+When $w+\delta_i<v$, take $\theta$ slightly above
+$w+\delta_i$. The mass in the packet within sine
+$r^{v-\theta}$ of the sample, in the weighted law, is at least
+$r^{K_i}$ up to losses off polynomial exceptions.
+Otherwise take both points in a large set of failures at a
+fixed loss. The close pairs then cost at most $O(r^{K_i+\eta})$
+for some $\eta>0$, and the separated pairs save a fixed power,
+contradicting the square lower bound. When $w+\delta_i\ge v$
+use the whole circle, also covering $w=v$.
+At a fixed matrix each copy lies in at most
+$O_*(r^{-\delta_i-\epsilon})$ such neighborhoods indexed by possible
+labels at that matrix, by the spacing of the normals and
+bounded overlap of the row grids. Here $\epsilon>0$ is an
+arbitrarily small fixed loss that covers the excess of $\theta$ over
+$w+\delta_i$. We let it decrease to zero only when we take the limits. Here the labels come from
+one common grid for all spatial cells. Summing neighborhood
+masses bounds the number of qualifying packet and label pairs
+by $O_*(r^{-K_i-\delta_i-\epsilon})$ at that matrix.
+Summing small masses on these pairs with the exterior weight
+$1/N$ gives the second lower bound in \eqref{common:exact}.
+
+\paragraph{Upper bound.}
+In a label with matrix center $A_*$ let $D_*$ take coordinates
+in its row frame and divide by the two row widths. Use
+\[
+ (y,z)\mapsto(y,D_*(z-A_*y)),\qquad
+ A\mapsto D_*(A-A_*),\qquad \mathcal V=r^{3(v+w)+o(1)}
+\]
+where $\mathcal V$ is the factor converting normalized matrix
+volume to original volume. For the unweighted law of the label
+let $m_t,P_t$ be the sampled spatial average and individual
+output masses at side $t=t_i$ in these coordinates, with the
+average in normalized matrix volume. Then
+\[
+                           m_tP_t\lesssim_* t^{2s}
+\]
+by \eqref{spatial:scaled}. In detail the inverse spatial map
+is uniformly Lipschitz and the unweighted individual measure
+in the label has ball exponent $s$ with uniform constant.
+Thus the individual denominator of \eqref{spatial:scaled} is $O(t^s)$
+and the finer-scale maximum is $O(t^{s-2})$. An error power
+above twenty suffices since $t\ge r^4$.
+The number of labels is polynomial, the original spatial
+exponent exceeds four, and the total sample mass summed
+with weight $\mathcal V/N$ is bounded. The external weight
+$1/N$ here is allowed in that comparison, using its actual
+power. A point occurs at most once within each label.
+
+Each $Q$ in one label meets $O_*(r^{-5c_i-v-w})$ scaled spatial
+$t$-cubes. Count $O_*(N r^{-D-\ell})$ cell and label pairs,
+including the weight $\mathcal V/N$ in the small-mass sum.
+At fixed matrix the packet output meets $O_*(r^{-v-w})$
+scaled output $t$-squares, so the sampled child comparison
+within the packet and label gives the other bound below.
+\[
+ m_t\gtrsim_*r^{D+\ell-2(v+w)+5c_i},
+      \qquad P_t\gtrsim_*m(\mathcal P,J)r^{v+w}.
+\]
+For the second bound each small child is counted with the
+same exterior weight as its parent. Combining gives the
+upper exponent in \eqref{common:exact}, since
+\[
+ 2s(1+c_i)-D-\ell+v+w-5c_i
+      =K_i+\delta_i-m-T_i+Mc_i .
+\]
+This uses $L-\ell+m=Y$. In particular $T_i\ge Mc_i$.
+
+\subsection{The remaining range}
+
+Put $T=T_q$. By $U_q=C-2q-u$ and the definitions,
+\[
+ R_q=2e+Z+u-3w,\quad T=-X+w/2+Y-e/2-u-\mathcal B,\quad
+ R_q-R_v=1.5e+T_v-T .
+\]
+Using \eqref{common:centers} and $T\ge Mc_q$ we obtain
+\begin{equation}\label{common:budget}
+              d+8j+3b+w+e+u+2T\le .0336 .
+\end{equation}
+Indeed $T\le-(w+e+u)/2-\mathcal B$. This implies
+$n\le .073$, $Y\le n+u/2\le .0898$, $X\le n+w$ and
+$v=\beta+X-w\ge .5-.0168-.0336>w$.
+Moreover $c_q\le.0168/.2416<.070$ and by \eqref{common:size},
+\[
+             c_v\le (.2584+.073+.0898)/1.3708<.308<v .
+\]
+Thus $p_v>0$ and \eqref{common:exact} holds at both widths.
+For the two counts below we record
+\[
+ \begin{aligned}
+ p_i-w-\delta_i &=s-3+j+b/2-Y-w/2-b_i/2-c_i/2>0,\\
+ v-w-\delta_q &=s-3+j+b/2-Y-w/2-1.5e+c_q/2>0 .
+ \end{aligned}
+\]
+Finally,
+\begin{equation}\label{common:coarse}
+ \delta_q-3T-R_v
+    =\rho-d/2-b/2-c_q/2+e+X+w/2-u-4T+T_v> e-c_q .
+\end{equation}
+This follows from \eqref{common:budget} since
+$d/2+b/2+u+4T\le .0672<\rho$.
+
+\section{Two points with a common neighbor}\label{common:neighbors}
+
+Draw two points in the same packet with the same label.
+At each point we can change the matrix while keeping the spatial
+cell and the label. We will show that many pairs have a common
+neighbor after such changes. If the neighbor has a sufficiently
+different normal, the two changed matrices must be close to one
+another. This restricts the image of the displacement between the
+original points.
+
+Fix $i\in\{v,q\}$ and abbreviate
+\[
+ p=p_i,\quad c=c_i,\quad K=K_i,\quad U=U_i,\quad
+ R=R_i,\quad \delta=\delta_i,\quad H_0=r^{1-p}.
+\]
+Thus the packet has horizontal side $H_0$ and output side $r^{1+c}$
+in powers. We use the same limiting powers for both arguments,
+allowing separate further restrictions at each $i$.
+
+\subsection{The two draws}
+
+Keep a large bin in which the unweighted individual mass of the
+sampled packet on the exact label has power
+\[
+                K+\delta-m-d_0,\qquad 0\le d_0\le T_i-Mc .
+\]
+An index $\iota=(Q,J)$ consists of a spatial $r$-cell and an assigned
+label. At matrix $A$ denote the restricted individual mass in this
+index by $f_\iota(A)$, without the exterior factor $1/N$, and write
+$W_\iota=\int f_\iota(A)\dd A$. We may require
+\begin{equation}\label{common:indices}
+ \#\{\iota\}\lesssim_* N r^{-D-\ell},\qquad
+ W_\iota\gtrsim_* r^{D+\ell},\qquad f_\iota(A)\lesssim r^s .
+\end{equation}
+Indeed the first estimate counts spatial cells and accepted labels.
+Discard indices below the second threshold times an arbitrarily
+small power of $r$. Their total weighted mass is polynomially small
+by the first estimate. The last estimate follows from the individual
+ball bound. Call the remaining measure on copies $\nu$, including
+the weight $1/N$. Its index masses are $W_\iota/N$.
+
+Write $\mathcal P$ for a packet at a given matrix. We use two
+ways to draw a second member after the first is sampled under $\nu$.
+In both cases we keep the matrix fixed.
+\begin{enumerate}
+\item For a \emph{neighbor}, use all copies in $\mathcal P$, with
+their weights $1/N$. Divide this individual measure by its mass
+or $r^{K+\epsilon}$, whichever is larger.
+\item For a \emph{group pair}, use only $\mathcal P$ and the exact
+label $J$ of the first member. Use the unweighted measure there,
+dividing by its mass or $r^{K+\delta-m-d_0+\epsilon}$, whichever
+is larger.
+\end{enumerate}
+Here $\epsilon>0$ is arbitrarily small with earlier losses chosen
+smaller still. Both draws have two marginals dominated by $\nu$,
+each missing only polynomially small mass. In fact the new mass
+in cells where a restriction leaves less than $r^\eta$
+times the old is at most $r^\eta$ times the old total mass.
+Apply this at fixed matrix on packets and on packet and label
+pairs, respectively, and integrate. This restores the preceding
+packet lower bound and the bin lower bound up to the indicated
+losses. On each group $(A,\mathcal P,J)$ the group pair consists
+of two independent samples of the same conditional probability,
+with the group weight reduced by the cutoff. In particular that
+weight includes just one factor $1/N$.
+
+\paragraph{Selecting the neighbors.}
+In the neighbor draw denote the second index by $k=(Q',J')$.
+Use spatial cell centers $x_Q,x_{Q'}$ for displacements.
+Take dyadic bins of horizontal distance $H_0 r^\tau$ and of sine
+between the two label normals $r^{v-\theta}$, where
+\[
+             0\le\tau\le p,\qquad w\le\theta\le v .
+\]
+Include distances $O(r)$ in the last distance bin and sines up to
+the normal spacing in the first sine bin. The logarithmic choices
+allow a large bin. Its limiting powers satisfy
+\begin{equation}\label{common:g}
+                 g:=w+\delta-\theta\le d_0 .
+\end{equation}
+Indeed, at a fixed matrix there are $O_*(r^{w-\theta})$ possible
+labels in the angular neighborhood by the normal spacing and row
+overlap. In the given packet the weighted mass of each such label
+is at most $O_*(r^{K+\delta-d_0})$, by the bin upper bound
+and the factor $1/N$. Divide by the neighbor cutoff and let
+the losses decrease.
+
+Starting from any retained $\iota$, resample a matrix $A$ with
+density $f_\iota(A)/W_\iota$ and the point from its conditional
+law in $\iota$ there. Then draw a neighbor, keeping only the
+selected bin. Write $b_\iota(k)$ for the resulting subprobability
+of $k$. This reproduces the neighbor experiment on averaging in
+$\iota$, so
+\[
+                 \sum_\iota \frac{W_\iota}{N}\sum_k b_\iota(k)
+                              \gtrsim_*1 .
+\]
+
+\subsection{How often a neighbor is shared}
+
+We claim that, with $z_+=\max(z,0)$ and
+$B(\tau)=(p-\tau-v)_++(p-\tau-w)_+$,
+\begin{equation}\label{common:kernel}
+ \sum_k b_\iota(k)\lesssim_* r^{3\tau-2g},
+ \qquad b_\iota(k)\lesssim_* N^{-1}r^{3p+L-2g+B(\tau)} .
+\end{equation}
+For the row sum use the two free columns as in
+Section~\ref{three:packet}. Bound the second weight before smoothing
+by $O_*(r^{s-K}/N)$. Use $W_\iota\gtrsim_*r^{D+L}$, since
+$\ell\le L$. Average the first numerator in a matrix ball of
+radius $r^i$. The smoothed weight is $O_*(r^U)$ by the full
+density enlargement test at any contributing original matrix.
+Both row boxes persist with fixed enlargements. The projected
+center displacement stays $O_*(r)$ since $r^i H_0=r^{1+c}$
+in powers.
+
+There are $O_*(r^{-3(p-\tau)})$ horizontal indices of $Q'$.
+In the column along their displacement, arbitrary at zero,
+the first label gives area $O_*(r^{v+w})$. Once this column
+is fixed there are boundedly many vertical indices up to losses.
+Count $O_*(Nr^{-L})$ second labels at $Q'$. Each of the other
+two columns costs area $O_*(r^{v+\theta})$ by intersection of
+two narrow strips, using just the first box at $\theta=w$.
+The resulting power is
+\[
+ s-K+U-D-2L+3v+w+2\theta-3(p-\tau)=3\tau-2g .
+\]
+For fixed $k$ omit both counts of horizontal indices and labels.
+The projected displacement now restricts both coordinates of the
+displacement column to intervals of length $O_*(r^{p-\tau})$
+within its two row widths, giving the extra factor $r^{B(\tau)}$.
+At the terminal distance bin use the row widths alone. This proves
+\eqref{common:kernel}. In particular, by the large first moment,
+\begin{equation}\label{common:taubound}
+              0\le 3\tau\le 2g,\qquad
+              \theta+\tau\le w+\delta<\min(p,v) .
+\end{equation}
+
+Now draw a group pair with indices $\iota_1,\iota_2$ at a matrix
+$B$. Resample from $\iota_1$ as above, independently of the
+rest of the group pair conditional on $\iota_1$, and retain the
+new matrix $A$ as well as $k$. Call this a success if the bin
+was retained and $b_{\iota_2}(k)>0$. We show that the integrated
+mass of successes is at least
+\begin{equation}\label{common:shared}
+                            r^{2g}
+\end{equation}
+up to losses.
+
+For a fixed group $(B,\mathcal P,J)$, all possible $k$ together
+range over at most $O_*(N r^{-3p-L-B(\tau)})$ indices. Indeed,
+horizontal positions range over diameter $O_*(H_0)$.
+At $B$ the output of $x_{Q'}$ lies within lengths
+\[
+ O_*(r+H_0r^{\tau+v}),\qquad O_*(r+H_0r^{\tau+w})
+\]
+of the common output in the frame of $J$. This follows by
+comparing $A$ and $B$ in that label on the displacement of
+length $O_*(H_0r^\tau)$. At fixed horizontal index these
+lengths cost $O_*(r^{-B(\tau)})$ vertical indices. Count the
+labels at $Q'$ last.
+
+Let $a_k$ be the mean of $b_\iota(k)$ in the conditional
+probability of this group. By \eqref{common:kernel} the
+conditional probability of $b_\iota(k)>0$ is at least
+$a_k$ divided by the fixed-index upper bound there. By independence
+the conditional success probability is therefore at least
+$\sum_k a_k^2$ divided by that same bound. Cauchy--Schwarz in
+$k$ gives a lower bound $\gtrsim_* r^{2g}(\sum_k a_k)^2$
+by the range estimate. Integrate over groups and apply
+Cauchy--Schwarz again. The integrated first moment is still large,
+since the group draw loses only polynomial mass and the row sums
+are at most one. This proves \eqref{common:shared}.
+
+\subsection{The displacement in a group pair}
+
+On success a matrix $A'$ witnessing $b_{\iota_2}(k)>0$
+lies, like $A$, in both $J$ and $J'$. Solving the two narrow
+row conditions gives $|A-A'|\lesssim_*r^\theta$, also true
+at $\theta=w$ by $J$ alone. Both displacements to $x_{Q'}$
+project within $O_*(r)$ of zero at their respective matrices.
+Thus, writing $x_1,x_2$ for the centers from $\iota_1,\iota_2$,
+\begin{equation}\label{common:newimage}
+            |P_A(x_2-x_1)|\lesssim_* r+H_0r^{\theta+\tau}
+                         \lesssim_* H_0r^{\theta+\tau}
+\end{equation}
+by \eqref{common:taubound}. We use only this necessary condition
+on $A$ in the next upper estimate.
+
+Choose a dyadic shell $H_0r^a$, $0\le a\le p$, of horizontal
+separation between $x_1,x_2$ retaining \eqref{common:shared}
+up to losses. Again include distances $O(r)$ at $a=p$.
+Condition on the whole group draw. At the new matrix $A$
+the conditional probability of success is at most
+\begin{equation}\label{common:conditional}
+                O_*(r^{(\delta-g+\tau-a-R_v)_+}).
+\end{equation}
+Indeed smooth at the coarser width $r^v$ for either $i$,
+permitted by $\theta+\tau<v$ in \eqref{common:newimage}.
+The broad coordinate of the displacement column lies in an
+interval of length $O_*(r^{\theta+\tau-a})$ within a row of
+width $r^w$. Use the first label $J$, the smoothed upper
+$r^{U_v}$ and the divisor $W_{\iota_1}\gtrsim_*r^{D+L}$.
+The power before taking the minimum with one is
+\[
+ U_v+3(v+w)-D-L+\theta+\tau-a-w
+               =\delta-g+\tau-a-R_v .
+\]
+At $a=p$ the positive part vanishes by \eqref{common:taubound}.
+
+It follows that $p-a\le v$ for this shell. This holds at once
+for $i=v$. At $i=q$ comparison of \eqref{common:conditional}
+with \eqref{common:shared} gives
+\[
+ a\ge\delta_q-3g+\tau-R_v
+   \ge\delta_q-3T-R_v> e-c_q
+\]
+by \eqref{common:g}, $d_0\le T$ and \eqref{common:coarse}.
+As a result we can smooth at $r^v$ also when bounding the
+mass of group pairs in this shell. We only need the projection
+of their center displacement to stay $O_*(r)$ under this
+perturbation.
+
+\paragraph{Counting pairs in the shell.}
+The first index has $O_*(N r^{-D-\ell})$ choices. Given it,
+the second index has the same label and at most
+\[
+             O_*\big(r^{3(v+w)-D-\ell}(H_0r^a)^s\big)
+\]
+choices. In fact its entire spatial cell is within
+$O_*(H_0r^a)$ of the first center by the common output and
+bounded slopes. Over all such cells of this label the sum of
+their unweighted masses $W_{\iota_2}$ is at most a constant
+times $(H_0r^a)^s$ times the matrix volume of the label, up
+to losses. Apply \eqref{common:indices}.
+
+At fixed indices bound the second member's mass by $O(r^s)$
+before smoothing, and use the denominator cutoff of power
+$K+\delta-m-d_0$. The first member carries weight $1/N$.
+Smooth its numerator at $r^v$ as just justified, giving the
+upper bound $O_*(r^{U_v})$ before this weight. The matrix volume
+is at most
+\begin{equation}\label{common:shellvolume}
+             O_*(r^{3(v+w)+p-a-w+(m-X)_+}).
+\end{equation}
+Without the last term this follows by using $J$ and the
+projected center displacement at $B$, which specifies the
+broad image coordinate within $O_*(r^{p-a})$. If $p-a<w$,
+the uncut volume suffices, including the terminal bin.
+
+For the additional saving suppose $m>X$, so $m>0$. At the
+original matrix of the group the first point had $N$ assigned
+labels. At least half have sine from $J$ at least
+$r^{v-w-m}$ up to an arbitrarily small power loss. Indeed the
+number in a smaller arc is bounded by the normal spacing and
+row overlap, and $N$ has power $-m$. Use all original assignments
+here, including labels of copies later removed. Their box
+conditions persist with fixed enlargements after smoothing.
+Every contributing perturbed matrix therefore lies in at least
+$N/2$ of these intersections with $J$. Bound the support volume
+by $2/N$ times the sum over the additional labels in the first
+cell's list. In the displacement column use the preceding bound.
+In each free column the two narrow strips intersect in area
+$O_*(r^{v+w+m})$ by the sine condition. The saving in the two
+columns is $2m$ in powers, while the list size after division
+by $N$ costs $\ell$. This proves \eqref{common:shellvolume}
+since $2m-\ell=m-X$. Only the support bound uses the original
+list. We count the smoothed first weight once.
+
+\paragraph{Combining the two probabilities.}
+Put
+\[
+ \Delta_R=R_i-R_v=U_v-U_i,\qquad
+ S_0=s-U-2R+(1-p)s+p-w-K-\delta+d_0 .
+\]
+The group shell mass is bounded above up to losses by $r$ to
+the power
+\[
+ \left(S_0+(s-1)a+\Delta_R+
+            m+2(L-\ell)+(m-X)_+\right)_+ .
+\]
+Indeed the first index count cancels the exterior $1/N$.
+The remaining factors from the two counts, the individual
+masses and \eqref{common:shellvolume} give exponent
+\[
+ -2(D+\ell)+6(v+w)+(1-p+a)s+s+U_v
+        -K-\delta+m+d_0+p-a-w+(m-X)_+ .
+\]
+This gives the asserted bound by $D+L-3(v+w)=U+R$
+and bounded total mass.
+
+The conditional estimate \eqref{common:conditional} applies
+to each pair in this shell. Multiply by the shell mass and
+compare with \eqref{common:shared}. Since $L-\ell+m=Y$ and
+$L-\ell+(m-X)_+\ge(Y-X)_+$, we obtain
+\[
+ \big(S_0+(s-1)a+\Delta_R+Y+(Y-X)_+\big)_+
+       +(\delta-g+\tau-a-R+\Delta_R)_+\le 2g .
+\]
+Take the first positive part with weight $1/(s-1)$ and the
+second with weight one. Dropping the positive parts, multiplying
+by $s-1$ and eliminating $a$ yields
+\[
+ S_0+(s-1)(\delta-R)+s\Delta_R+Y+(Y-X)_+
+                              \le(s-1)(3g-\tau).
+\]
+Move $d_0$ to the right and use $g\le d_0\le T_i-Mc_i$.
+On substituting $p=i-c_i$, $K=U+B_0-s+2c_i$ and the expression
+for $R$, the result is
+\begin{align}
+ &3s-2D-B_0+(7-s)v+5w-2L+(s-2)\delta_i
+                    -(s-1)(R_i+b_i) \notag\\
+ &\hspace{12mm} +(s-3)c_i+s(R_i-R_v)+Y+(Y-X)_+
+                  \le (3s-4)(T_i-Mc_i). \label{common:twoshell}
+\end{align}
+All uses of the conditional draws above are at fixed small
+losses. The counts involve only finite partitions and dyadic
+bins of bounded power range. Sending the losses to zero after
+the selections gives \eqref{common:twoshell} for each width
+on the same limiting data.
+
+\subsection{Eliminating the density and the two angular powers}
+
+Define
+\begin{align*}
+ C_0&=\tfrac52s-\tfrac{17}2+(s-2)\rho-3(4s-13.5),\\
+ J_0&=C_0+(\tfrac12+\tfrac32s)w-2d-(5+s)j
+             -(\tfrac52+s/2)b-(s+2)(T+u+e/2).
+\end{align*}
+Use
+\begin{align*}
+ R_i&=-X-\tfrac32 w+2Y-\mathcal B+\tfrac32 b_i-T_i,\\
+ \delta_i&=(E-3w-c_i+3b_i)/2+L,\qquad v=\beta+X-w,\\
+ Y&=X-w/2+e/2+u+\mathcal B+T .
+\end{align*}
+Substitution in \eqref{common:twoshell} gives
+\begin{align*}
+ J_0+Y+(Y-X)_+
+    &\le (s+\tfrac12)b_i+(2s-3)T_i-s(R_i-R_v)\\
+    &\quad -[s/2-2+(s-1)M]c_i .
+\end{align*}
+Direct substitution gives the bracket with $(3s-4)M$ in place of
+$(s-1)M$. The displayed estimate is weaker: it discards the
+nonpositive term $-(2s-3)Mc_i$ on the right.
+The coefficient of $b_i$ before transfer to the right
+is $\tfrac32(s-2)-\tfrac52(s-1)=-s-\tfrac12$.
+The bracket is positive at $s=3.3708$. Thus the same left
+side is bounded by $(2s-3)T_v$ at $v$ and, at $q$, by
+\[
+ (s+\tfrac12)e+(2s-3)T-s(\tfrac32 e+T_v-T)
+       =-\tfrac12(s-1)e+(3s-3)T-sT_v .
+\]
+Multiply the first inequality by $s$ and the second by
+$2s-3$, add and divide by $3s-3$. Dropping a nonpositive
+term gives
+\[
+                     J_0+Y+(Y-X)_+\le(2s-3)T .
+\]
+Use $(Y-X)_+\ge (4-s)(Y-X)$ and insert the expression for
+$Y$ above. This choice makes the coefficients of $u$ and
+$2T$ equal. Dropping $X\ge0$ gives
+\begin{align*}
+ &\tfrac52s-\tfrac{17}2+(s-2)\rho+(2-s)(4s-13.5)+(2s-2)w\\
+ &\qquad\le \tfrac12(s-1)d+(5s-15)j+(2s-5)b
+                  +(2s-3)(u+e/2+2T).
+\end{align*}
+The constant on the left is
+$-.073+1.3708(.1292+.0168)=.1271368$.
+By \eqref{common:budget} the right side is at most
+$(2s-3)\cdot .0336=.12571776$. This contradiction proves
+Theorem~\ref{common:result}.\hfill$\square$
 
 \part{Below seven halves, and projections of measures}\label{part:kakeya}
 

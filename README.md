@@ -1,20 +1,23 @@
 # In Codimension Two, the Singleton Section Set of Every Compact Set Has Dimension at Most $3.4995$ for Almost Every $k$-Plane, However Large $k$ Is
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-28)  
+**Version:** `v2` (2026-12-29)  
 **Permanent record:** https://mathpreprints.org/NLRQN.WPRTP  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25731254  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25734541  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25731253
 
 ## Abstract
 
-For a compact set $K\subset\mathbb{R}^n$ and a $k$-dimensional linear subspace $V$, let $`S_V(K)`$ be the set of points $x\in K$ for which the affine plane $x+V$ meets $K$ only at $x$. Yuming He, in private correspondence, conjectured that, for $2\le k<n$, the Hausdorff dimension of $`S_V(K)`$ is at most $n-k+1$ for almost every $V$. We study codimension two, $n=k+2$, where the conjectured bound is $3$ and the general bound $n-k/2=2+k/2$ grows with $k$. For every compact set $K\subset\mathbb{R}^{k+2}$ and almost every $V$, we prove that the dimension of $`S_V(K)`$ is at most $3.3795$ if $k=3$ and at most $3.4995$ for every $k\ge4$. In every fixed codimension $m\ge2$ we also obtain a bound strictly below $2m$ that does not depend on $k$. The bound $3.4995$ uses the Kakeya maximal estimate in three dimensions, which was proved in a 2026 preprint by OpenAI; without it, our argument gives $7/2$. With the same estimate we prove that, if a compactly supported measure on $\mathbb{R}^6$ gives mass at most $Cr^{3.498}$ to every ball of radius $r\le1$, then almost every orthogonal projection of it to a plane has a Hölder continuous density. In general, the conjectured bound $3$ remains open.
+For a compact set $K\subset\mathbb{R}^n$ and a $k$-dimensional linear subspace $V$, let $`S_V(K)`$ be the set of points $x\in K$ for which the affine plane $x+V$ meets $K$ only at $x$. Yuming He, in private correspondence, conjectured that, for $2\le k<n$, the Hausdorff dimension of $`S_V(K)`$ is at most $n-k+1$ for almost every $V$. We study codimension two, $n=k+2$, where the conjectured bound is $3$ and the general bound $n-k/2=2+k/2$ grows with $k$. For every compact set $K\subset\mathbb{R}^{k+2}$ and almost every $V$, we prove that the dimension of $`S_V(K)`$ is at most $3.3708$ if $k=3$ and at most $3.4995$ for every $k\ge4$. In every fixed codimension $m\ge2$ we also obtain a bound strictly below $2m$ that does not depend on $k$. The bound $3.4995$ uses the Kakeya maximal estimate in three dimensions, which was proved in a 2026 preprint by OpenAI; without it, our argument gives $7/2$. With the same estimate we prove that, if a compactly supported measure on $\mathbb{R}^6$ gives mass at most $Cr^{3.498}$ to every ball of radius $r\le1$, then almost every orthogonal projection of it to a plane has a Hölder continuous density. In general, the conjectured bound $3$ remains open.
 
 ## Contents
 
-- `paper/singleton_sections_codimension_two_v1.pdf`: the paper (v1, 95 pages).
-- `paper/singleton_sections_codimension_two_v1.tex`: its LaTeX source.
+- `paper/singleton_sections_codimension_two_v2.pdf`: the paper (v2, 105 pages).
+- `paper/singleton_sections_codimension_two_v2.tex`: its LaTeX source.
+- `lean/`: placeholder folder (will hold the Lean proof of this paper when available).
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -25,7 +28,7 @@ For a compact set $K\subset\mathbb{R}^n$ and a $k$-dimensional linear subspace $
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-28 22:34:38 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982074** (`2026-12-28 22:59:35 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_singleton_sections_codimension_two/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_singleton_sections_codimension_two/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-28 22:34:38 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982074** (`2026-12-28 22:59:35 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
